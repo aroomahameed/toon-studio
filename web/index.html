@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Toon Studio — AI agents that make cartoons</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">🎬</span> Toon&nbsp;Studio</div>
+    <div id="badges" class="badges"></div>
+  </header>
+
+  <main>
+    <section class="hero card">
+      <h1>Type an idea. <span class="hl">Five AI agents</span> make a cartoon.</h1>
+      <form id="form">
+        <label>Story idea
+          <textarea id="premise" rows="3" maxlength="500" required
+            placeholder="A shy cloud who is afraid to rain, until the garden below needs help"></textarea>
+        </label>
+        <div class="chips" id="examples"></div>
+        <div class="row">
+          <label>Art style
+            <select id="style">
+              <option value="modern 3D animated movie style, soft cinematic lighting, rounded appealing shapes, big expressive eyes, rich textures, vibrant colors, shallow depth of field">Modern 3D animated film</option>
+              <option value="modern 2D animation, clean vector shapes, soft gradients and gentle shading, contemporary kids' TV look, vibrant harmonious colors">Modern 2D animation</option>
+              <option value="modern anime style, clean cel shading, soft glowing light, detailed painted backgrounds, vivid colors">Modern anime</option>
+              <option value="soft watercolor storybook illustration, pastel palette, gentle paper texture">Watercolor storybook</option>
+              <option value="claymation stop-motion look, handmade plasticine textures, warm studio lighting">Claymation</option>
+              <option value="retro 1980s 2D cartoon, thick outlines, flat colors, Saturday-morning TV">Retro 80s cartoon</option>
+            </select>
+          </label>
+          <label>Audience
+            <select id="audience">
+              <option>kids 6-10</option><option>toddlers 2-5</option><option>teens</option><option>all ages</option>
+            </select>
+          </label>
+          <label>Scenes <output id="nOut">5</output>
+            <input type="range" id="num" min="4" max="8" value="5" />
+          </label>
+        </div>
+        <div class="row2">
+          <label>Animation quality
+            <select id="quality"></select>
+          </label>
+          <label id="lenWrap">Film length
+            <select id="filmLen">
+              <option value="10" selected>10 seconds · 3 scenes</option>
+              <option value="15">15 seconds · 4 scenes</option>
+              <option value="20">20 seconds · 5 scenes</option>
+            </select>
+          </label>
+          <div class="estimate" id="estimate"></div>
+        </div>
+        <div class="notice hidden" id="notice">
+          <b>Real AI animation is off.</b> No <code>FAL_KEY</code> is set, so you'll get a free preview
+          (camera moves on still frames). Add a fal.ai key to <code>.env</code> to animate characters with
+          Wan / LTX / Kling.
+        </div>
+        <button id="go" type="submit">✨ Make my cartoon</button>
+      </form>
+    </section>
+
+    <section id="studio" class="hidden">
+      <div class="stages" id="stages"></div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>Agent room</h2>
+          <div class="agents" id="agents"></div>
+          <div class="log" id="log"></div>
+        </div>
+        <div class="card">
+          <h2>Cost meter</h2>
+          <div class="cost">
+            <div class="big" id="costTotal">$0.0000</div>
+            <div class="costrows" id="costRows"></div>
+          </div>
+          <h2 class="mt">Final cut</h2>
+          <div id="player" class="player empty">Your cartoon will appear here…</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Storyboard</h2>
+        <div class="board" id="board"></div>
+      </div>
+      <div class="card hidden" id="castCard">
+        <h2>Character bible</h2>
+        <div class="cast" id="cast"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Gallery</h2>
+      <div class="gallery" id="gallery"><p class="muted">No cartoons yet.</p></div>
+    </section>
+  </main>
+  <footer>Built with FastAPI · multi-agent LLM pipeline · FLUX keyframes · neural TTS · ffmpeg</footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.env
+__pycache__/
+.pytest_cache/
+data/
+*.mp4
+.venv/
+evals/reports/*
+!evals/reports/.gitkeep
+# screen recordings and edit work (too big for GitHub)
+demo/

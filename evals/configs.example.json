@@ -1,0 +1,21 @@
+[
+  {
+    "name": "all-cheap",
+    "model": {"model": "<cheapest-model-id>", "price_in": 0.05, "price_out": 0.25},
+    "models": {"judge": {"model": "<stronger-judge-model-id>", "price_in": 1.0, "price_out": 5.0}}
+  },
+  {
+    "name": "smart-writer",
+    "model": {"model": "<cheapest-model-id>", "price_in": 0.05, "price_out": 0.25},
+    "models": {
+      "writer": {"model": "<mid-tier-model-id>", "price_in": 0.30, "price_out": 2.50},
+      "judge": {"model": "<stronger-judge-model-id>", "price_in": 1.0, "price_out": 5.0}
+    }
+  },
+  {
+    "name": "no-critic-loop",
+    "model": {"model": "<cheapest-model-id>", "price_in": 0.05, "price_out": 0.25},
+    "models": {"judge": {"model": "<stronger-judge-model-id>", "price_in": 1.0, "price_out": 5.0}},
+    "settings": {"critic_rounds": 0}
+  }
+]
