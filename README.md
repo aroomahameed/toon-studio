@@ -11,7 +11,7 @@ A 15-second voiced cartoon costs **≈ $0.35** (20 s ≈ $0.45) on the default p
 Works from the web UI **or from Claude through MCP**: Claude plans the cartoon, you give
 feedback in plain words, and nothing is rendered (or paid for) until you approve.
 
-🎥 **Demo:** _add your LinkedIn post or video link here_
+🎥 **Demo video:** [watch it on LinkedIn](https://www.linkedin.com/feed/update/urn:li:ugcPost:7533515121189339136/)
 
 ![Toon Studio UI](docs/screenshot.png)
 
